@@ -1,0 +1,91 @@
+body {
+  width: 320px;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #222;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  height: 264px;
+  box-sizing: border-box;
+  padding: 12px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.settings-btn {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  line-height: 1;
+  font-size: 14px;
+  border: 1px solid #999;
+  border-radius: 4px;
+  background: #f0f0f0;
+  cursor: pointer;
+}
+
+.settings-btn:hover {
+  background: #e0e0e0;
+}
+
+.position {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.note-text {
+  flex: 1;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px;
+  background: #fafafa;
+  margin-bottom: 10px;
+}
+
+.note-text:focus-visible {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  flex: 1;
+  padding: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid #999;
+  border-radius: 4px;
+  background: #f0f0f0;
+}
+
+button:hover {
+  background: #e0e0e0;
+}
+
+button:focus-visible {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}

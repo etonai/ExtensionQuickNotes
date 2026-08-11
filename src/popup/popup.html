@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>QuickNotes</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <div class="header">
+      <h1 class="title">QuickNotes</h1>
+      <button id="settingsBtn" type="button" class="settings-btn" aria-label="Open settings" title="Settings">&#9881;</button>
+    </div>
+    <div id="position" class="position" aria-live="polite"></div>
+    <div id="noteText" class="note-text" tabindex="0"></div>
+    <div class="nav">
+      <button id="prevBtn" type="button" aria-label="Previous note">&#9664; Previous</button>
+      <button id="nextBtn" type="button" aria-label="Next note">Next &#9654;</button>
+    </div>
+  </main>
+  <script src="../storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

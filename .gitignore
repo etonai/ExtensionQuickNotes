@@ -1,0 +1,15 @@
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Extension packaging output
+*.zip
+*.crx
+*.pem
+
+# Logs
+*.log
