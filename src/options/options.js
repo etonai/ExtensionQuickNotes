@@ -1,7 +1,7 @@
 (async function () {
   const form = document.getElementById('notesForm');
   const statusEl = document.getElementById('status');
-  const textareas = [0, 1, 2, 3, 4, 5].map((i) => document.getElementById(`note${i}`));
+  const textareas = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => document.getElementById(`note${i}`));
 
   const { notes } = await quickNotesLoadState();
   textareas.forEach((el, i) => {

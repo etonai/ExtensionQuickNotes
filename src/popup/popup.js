@@ -9,6 +9,10 @@
   let notes = state.notes;
   let activeSlot = state.activeSlot;
 
+  function isNonEmpty(note) {
+    return typeof note === 'string' && note.trim().length > 0;
+  }
+
   function render() {
     const text = notes[activeSlot];
     noteTextEl.textContent = text.trim().length > 0 ? text : '(empty)';
@@ -16,7 +20,20 @@
   }
 
   async function goTo(delta) {
-    activeSlot = (activeSlot + delta + notes.length) % notes.length;
+    // Skip empty slots, landing on the next non-empty note in the given
+    // direction. If no note is non-empty, this is a no-op (stays put rather
+    // than looping forever looking for something that isn't there).
+    if (!notes.some(isNonEmpty)) {
+      return;
+    }
+    let next = activeSlot;
+    for (let i = 0; i < notes.length; i++) {
+      next = (next + delta + notes.length) % notes.length;
+      if (isNonEmpty(notes[next])) {
+        break;
+      }
+    }
+    activeSlot = next;
     render();
     await quickNotesSaveActiveSlot(activeSlot);
   }

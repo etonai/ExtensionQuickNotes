@@ -1,5 +1,5 @@
 // Shared storage helpers used by both the popup and the options page.
-const QUICKNOTES_NOTE_COUNT = 6;
+const QUICKNOTES_NOTE_COUNT = 10;
 const QUICKNOTES_KEY_NOTES = 'notes';
 const QUICKNOTES_KEY_ACTIVE_SLOT = 'activeSlot';
 

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "QuickNotes",
-  "version": "0.2.0",
-  "description": "Store up to 6 frequently-used notes and quickly flip through them.",
+  "version": "0.3.0",
+  "description": "Store up to 10 frequently-used notes and quickly flip through them.",
   "action": {
     "default_popup": "popup/popup.html",
     "default_icon": {

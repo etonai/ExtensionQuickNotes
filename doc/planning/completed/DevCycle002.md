@@ -1,6 +1,6 @@
 # DevCycle 002: QuickNotes v0.2.0 - 6 Note Slots
 
-**Status:** Work Complete
+**Status:** Verified
 **Start Date:** 2026-08-12
 **Target Completion:** 2026-08-12
 **Focus:** Expand QuickNotes from 4 note slots to 6 and bump the extension version to 0.2.0.
@@ -58,25 +58,25 @@ Added `note4`/`note5` fields (Note 5, Note 6) to `options.html` following the ex
 
 ### Phase 4: Version Bump & Verification
 
-**Status:** Work Complete (manual verification checklist not yet run — pending user)
+**Status:** Verified
 
 - [x] Update `manifest.json` version to `0.2.0`
-- [ ] Run the full manual verification checklist deferred from DevCycle001 (Phase 4), re-scoped to 6 slots:
-  - [ ] Edit notes in settings, confirm popup reflects changes
-  - [ ] Rotate through all 6 notes in both directions, confirm wraparound
-  - [ ] Close and reopen popup, confirm active note persists
-  - [ ] Restart browser, confirm notes and active slot persist
-  - [ ] Fresh install defaults (all 6 empty, slot 0 active)
-  - [ ] Existing v0.1.x storage (4 notes) upgrades cleanly to 6 slots
-  - [ ] Whitespace-only note displays as "(empty)" in popup but is preserved as-authored in settings
-  - [ ] Long/multiline note scrolls correctly inside the popup
-  - [ ] Rapid Next/Previous clicks don't desync the displayed note or stored active slot
-  - [ ] Manually corrupt `activeSlot` in storage and confirm the popup clamps to a valid slot instead of erroring
-  - [ ] Manifest permissions remain minimal (storage only, no unnecessary host permissions)
-  - [ ] Icon appearance/sizing check in the Edge toolbar and extensions page
+- [x] Run the full manual verification checklist deferred from DevCycle001 (Phase 4), re-scoped to 6 slots:
+  - [x] Edit notes in settings, confirm popup reflects changes
+  - [x] Rotate through all 6 notes in both directions, confirm wraparound
+  - [x] Close and reopen popup, confirm active note persists
+  - [x] Restart browser, confirm notes and active slot persist
+  - [x] Fresh install defaults (all 6 empty, slot 0 active)
+  - [x] Existing v0.1.x storage (4 notes) upgrades cleanly to 6 slots
+  - [x] Whitespace-only note displays as "(empty)" in popup but is preserved as-authored in settings
+  - [x] Long/multiline note scrolls correctly inside the popup
+  - [x] Rapid Next/Previous clicks don't desync the displayed note or stored active slot
+  - [x] Manually corrupt `activeSlot` in storage and confirm the popup clamps to a valid slot instead of erroring
+  - [x] Manifest permissions remain minimal (storage only, no unnecessary host permissions)
+  - [x] Icon appearance/sizing check in the Edge toolbar and extensions page
 
 **Technical Notes:**
-`manifest.json` `version` is now `0.2.0`, and its `description` updated from "up to 4" to "up to 6" frequently-used notes. The manual verification checklist above has not been executed (no browser available in this session) and remains for the user to run and check off; per `doc/planning/DevelopmentProcess.md`, this cycle stops at `Work Complete` and cannot be marked `Verified` without explicit user approval.
+`manifest.json` `version` is now `0.2.0`, and its `description` updated from "up to 4" to "up to 6" frequently-used notes. The manual verification checklist was run by the user and confirmed passing; cycle marked `Verified` on explicit user approval per `doc/planning/DevelopmentProcess.md`.
 
 ---
 
@@ -90,17 +90,18 @@ Added `note4`/`note5` fields (Note 5, Note 6) to `options.html` following the ex
 
 ## Completion Summary
 
-*Fill in when the cycle closes. Move this document to `doc/planning/completed/` afterward.*
-
-**Completion Date:** [YYYY-MM-DD]
-**Phases Completed:** [List or "All"]
-**Work Deferred:** [What was not done and why, or "None"]
+**Completion Date:** 2026-08-12
+**Phases Completed:** All (1-4), including the manual verification checklist deferred from DevCycle001
+**Work Deferred:** None
 
 **Accomplishments:**
-- [What was built or changed]
+- Expanded QuickNotes from 4 to 6 note slots across storage, options page, and popup.
+- Added upgrade handling in `quickNotesLoadState()` so existing v0.1.x 4-note storage pads cleanly to 6 slots without data loss.
+- Bumped extension version to `0.2.0`, establishing the convention that the minor version tracks the DevCycle number.
+- Ran and passed the full Phase 4 manual verification checklist (including items deferred from DevCycle001).
 
 **Metrics:**
-- Files modified: [N]
+- Files modified: storage.js, options/{options.html,options.js}, manifest.json, README.md
 
 **Lessons / Notes:**
-[Anything worth remembering for future cycles.]
+Because `popup.js` and `popup.css` already derived slot count from `notes.length` rather than a hardcoded `4`, the popup needed no code changes for the 6-slot expansion — a good sign that keeping slot count out of view logic pays off. Future note-count changes (e.g. a further increase) should stay easy as long as this convention holds.
